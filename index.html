@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EverLove PetCo. — Doorstep Pet Care &amp; Delivery (Patna)</title>
+  <meta name="description" content="EverLove PetCo. (Patna, Bihar) — doorstep dog walking, VIP walking + grooming bundles, obedience training, home-style pet boarding, free pet food delivery on ₹1,500+, and vet-approved medicine delivery up to 20% off." />
+  <meta name="theme-color" content="#113022" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EverLove PetCo." />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    Doorstep Pet Care in <strong>Patna, Bihar</strong> &middot; 20-min trial walk <strong>₹99</strong> &middot; Free delivery on food &amp; accessories <strong>₹1,500+</strong>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brand-home-link" aria-label="EverLove PetCo. Home">
+        <img src="./assets/logo-trimmed.png" alt="EverLove PetCo. logo" class="brand-mark" />
+        <span class="brand-text">
+          <span class="brand-name">EverLove <span>PetCo.</span></span>
+          <span class="brand-tagline">CARE &bull; LOVE &bull; TRUST</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#shop">Delivery Shop</a>
+        <a href="#medicine">Vet Medicines</a>
+        <a href="#promise">Our Promise</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="open-bookings-btn" type="button" aria-label="My bookings" title="My Bookings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="badge" id="bookings-badge" hidden>0</span>
+        </button>
+
+        <button class="icon-btn" id="open-cart-btn" type="button" aria-label="Open delivery cart" title="Delivery Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge" id="cart-badge" hidden>0</span>
+        </button>
+
+        <button class="install-btn" id="install-app-btn" type="button" aria-label="Install app">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="install-label">Install App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">100% Doorstep Service &middot; Patna, Bihar</p>
+          <h1 class="hero-title">Loving pet care delivered right to your <em>doorstep.</em></h1>
+          <p class="hero-copy">
+            We come straight to your home for dog walking (20 min each walk), doorstep grooming, obedience training, home-style boarding, pet food delivery, and vet-approved medicines.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary" id="hero-services-cta">
+              Book a Service
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <button type="button" class="btn btn-amber" id="hero-trial-cta">₹99 Trial Walk</button>
+            <a href="#shop" class="btn btn-outline" id="hero-shop-cta">Order Food &amp; Meds</a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Doorstep care at your home
+            </span>
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              Free delivery on ₹1,500+ orders
+            </span>
+            <span class="hero-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Up to 20% off vet medicines
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-showcase">
+            <img src="./assets/logo-trimmed.png" alt="EverLove PetCo. — Care, Love, Trust logo featuring a man and his German Shepherd" />
+            <div class="logo-showcase-meta">
+              <strong>Call / WhatsApp</strong>
+              <a href="tel:+917091344565" style="color: var(--pine); font-weight: 600;">+91 70913 44565</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doorstep Services -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="services-banner">
+          <div>
+            <p class="section-kicker">Our Doorstep Services</p>
+            <h2 class="section-title">Everything your pet needs, brought home</h2>
+            <p class="section-sub" style="margin-top: 8px;">
+              EverLove PetCo. provides doorstep pet care &amp; home delivery across Patna. Choose a service below and book directly on WhatsApp.
+            </p>
+          </div>
+          <div class="services-photo">
+            <img src="./assets/grooming.jpg" alt="Happy German Shepherd wrapped in a warm towel after doorstep grooming" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="chip-row" id="service-chips" role="tablist" aria-label="Filter services" style="margin-bottom: 20px;">
+          <button class="chip active" type="button" data-service-filter="All" role="tab" aria-selected="true">All Services</button>
+          <button class="chip" type="button" data-service-filter="Walking &amp; Bundles" role="tab" aria-selected="false">Walking &amp; Bundles</button>
+          <button class="chip" type="button" data-service-filter="Grooming" role="tab" aria-selected="false">Grooming</button>
+          <button class="chip" type="button" data-service-filter="Training &amp; Boarding" role="tab" aria-selected="false">Training &amp; Boarding</button>
+          <button class="chip" type="button" data-service-filter="Delivery" role="tab" aria-selected="false">Delivery</button>
+        </div>
+
+        <div class="service-cards-grid" id="services-grid" aria-live="polite"></div>
+
+        <div class="delivery-callout" id="medicine">
+          <div>
+            <h3>Veterinary Medicine Delivery &mdash; Up to 20% Off</h3>
+            <p>
+              Vet-approved prescription medicines delivered right to your doorstep in Patna. Tap below to send your medicine name or prescription details directly on WhatsApp.
+            </p>
+          </div>
+          <div class="delivery-callout-actions">
+            <button type="button" class="btn btn-amber" id="open-medicine-btn">Request Medicines</button>
+            <a href="tel:+917091344565" class="btn btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.35);">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Catalog -->
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">Home Delivery Catalog</p>
+            <h2 class="section-title">Pet food &amp; accessories delivered</h2>
+          </div>
+          <p class="section-sub">Free doorstep delivery on orders of <strong>₹1,500 and above</strong>. Order quickly via WhatsApp.</p>
+        </div>
+
+        <div class="shop-controls">
+          <div class="chip-row" id="category-chips" role="tablist" aria-label="Filter products by category">
+            <button class="chip active" type="button" data-category="All" role="tab" aria-selected="true">All</button>
+            <button class="chip" type="button" data-category="Food &amp; Treats" role="tab" aria-selected="false">Food &amp; Treats</button>
+            <button class="chip" type="button" data-category="Toys &amp; Play" role="tab" aria-selected="false">Toys &amp; Play</button>
+            <button class="chip" type="button" data-category="Bowls &amp; Gear" role="tab" aria-selected="false">Bowls &amp; Gear</button>
+            <button class="chip" type="button" data-category="Grooming" role="tab" aria-selected="false">Grooming</button>
+          </div>
+
+          <div class="search-sort-row">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <label for="search-input" class="sr-only">Search products</label>
+              <input id="search-input" type="search" placeholder="Search food, toys, bowls..." />
+            </div>
+
+            <label for="sort-select" class="sr-only">Sort products</label>
+            <select id="sort-select" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Promise -->
+    <section class="section section-alt" id="promise">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Why Pet Parents Choose Us</p>
+          <h2 class="section-title">Built on care, love, and trust</h2>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-block">
+            <p class="value-num">01</p>
+            <h3>Care</h3>
+            <p>Safe dog walking, gentle doorstep grooming, patient obedience training, and vet-approved medicines handled carefully.</p>
+          </div>
+
+          <div class="value-block">
+            <p class="value-num">02</p>
+            <h3>Love</h3>
+            <p>Home-style pet boarding and one-on-one attention — zero cages, zero rushed visits, and genuine comfort for your pet.</p>
+          </div>
+
+          <div class="value-block">
+            <p class="value-num">03</p>
+            <h3>Trust</h3>
+            <p>Transparent pricing (+ 18% GST where applicable), direct WhatsApp updates with our team, and doorstep convenience in Patna.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo-trimmed.png" alt="EverLove PetCo." />
+            <div class="brand-text">
+              <span class="brand-name">EverLove <span>PetCo.</span></span>
+              <span class="brand-tagline">CARE &bull; LOVE &bull; TRUST</span>
+            </div>
+          </div>
+          <p class="footer-copy">100% doorstep pet care &amp; home delivery in Patna, Bihar. We do not operate a physical retail store — everything comes to you.</p>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Dog Walking &amp; VIP Bundle</a></li>
+            <li><a href="#services">Doorstep Grooming &amp; Boarding</a></li>
+            <li><a href="#services">Obedience Training (12 Sessions)</a></li>
+            <li><a href="#shop">Food &amp; Accessories Delivery</a></li>
+            <li><button type="button" id="footer-medicine-link">Vet Medicine Delivery (20% Off)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li>Patna, Bihar (Doorstep Service Only)</li>
+            <li><a href="tel:+917091344565">Call: +91 70913 44565</a></li>
+            <li><a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener">WhatsApp Us</a></li>
+            <li>Instagram: <a href="https://instagram.com/everlove_pet_co" target="_blank" rel="noopener">@everlove_pet_co</a></li>
+            <li><button type="button" id="footer-bookings-link">My Bookings</button></li>
+            <li><button type="button" id="footer-install-link">Install App on Phone</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> EverLove PetCo. &middot; everlovepetco.in</span>
+        <span>Care &bull; Love &bull; Trust</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile app navigation">
+    <a href="#home" class="bottom-nav-item active" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="#services" class="bottom-nav-item" data-nav="services">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+      <span>Services</span>
+    </a>
+    <a href="#shop" class="bottom-nav-item" data-nav="shop">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <span>Delivery</span>
+    </a>
+    <button type="button" class="bottom-nav-item" id="mobile-bookings-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Bookings</span>
+      <span class="mini-badge" id="mobile-bookings-badge" hidden>0</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobile-cart-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Cart</span>
+      <span class="mini-badge" id="mobile-cart-badge" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer (Doorstep Delivery Only) -->
+  <aside class="drawer" id="cart-drawer" aria-label="Delivery cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Doorstep Delivery Cart</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="shipping-bar" id="shipping-bar">
+      <span id="shipping-text">Add ₹1,500 more for free doorstep delivery</span>
+      <div class="shipping-track"><div class="shipping-fill" id="shipping-fill" style="width: 0%"></div></div>
+    </div>
+
+    <div class="drawer-body" id="cart-items"></div>
+
+    <div class="drawer-foot" id="cart-footer">
+      <div class="field" style="margin-bottom: 10px;">
+        <label for="customer-name">Your Name</label>
+        <input id="customer-name" type="text" placeholder="e.g. Rahul" />
+      </div>
+      <div class="field-row" style="margin-bottom: 8px;">
+        <div class="field" style="margin-bottom: 0;">
+          <label for="delivery-area">Area / Landmark (Patna)</label>
+          <input id="delivery-area" type="text" placeholder="e.g. Boring Road" />
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label for="order-note">Note (optional)</label>
+          <input id="order-note" type="text" placeholder="Pet breed / preferred time" />
+        </div>
+      </div>
+
+      <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+      <div class="summary-row"><span>Doorstep Delivery</span><span id="cart-delivery">₹0</span></div>
+      <div class="summary-row total"><span>Total</span><span id="cart-total">₹0</span></div>
+
+      <button type="button" class="btn btn-amber btn-full" id="checkout-whatsapp-btn">
+        Order Delivery on WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+    <div class="modal-head">
+      <h2 id="detail-title">Product Details</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close product details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="product-detail-body"></div>
+  </div>
+
+  <!-- Service Booking Modal -->
+  <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" aria-hidden="true">
+    <div class="modal-head">
+      <h2 id="booking-modal-title">Book Doorstep Service</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close booking form">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="booking-form">
+        <div class="field">
+          <label for="book-service">Select Service</label>
+          <select id="book-service" required></select>
+        </div>
+
+        <div class="gst-summary" id="booking-price-summary"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="book-pet-name">Pet's Name</label>
+            <input id="book-pet-name" type="text" placeholder="e.g. Bruno" required />
+          </div>
+          <div class="field">
+            <label for="book-breed">Breed / Size</label>
+            <input id="book-breed" type="text" placeholder="e.g. German Shepherd" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="book-date">Preferred Start Date</label>
+            <input id="book-date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="book-time">Preferred Time</label>
+            <select id="book-time" required>
+              <option value="Morning (6:30 – 9:30 AM)">Morning (6:30 – 9:30 AM)</option>
+              <option value="Late Morning (10:00 AM – 12:30 PM)">Late Morning (10:00 AM – 12:30 PM)</option>
+              <option value="Afternoon (2:30 – 5:00 PM)">Afternoon (2:30 – 5:00 PM)</option>
+              <option value="Evening (5:00 – 8:00 PM)">Evening (5:00 – 8:00 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="book-address">Your Area / Address (Patna)</label>
+          <input id="book-address" type="text" placeholder="e.g. Kankarbagh, Near Kendriya Vidyalaya" required />
+        </div>
+        <div class="field">
+          <label for="book-owner">Your Name &amp; Phone</label>
+          <input id="book-owner" type="text" placeholder="e.g. Arjun - 98765 43210" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm &amp; Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vet Medicine Request Modal -->
+  <div class="modal" id="medicine-modal" role="dialog" aria-modal="true" aria-labelledby="medicine-modal-title" aria-hidden="true">
+    <div class="modal-head">
+      <h2 id="medicine-modal-title">Vet Medicine Delivery</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close medicine request">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top: 0; color: var(--muted); font-size: 14px;">
+        Vet-approved prescription medicines delivered to your home with <strong>up to 20% discount</strong>. You can attach your prescription photo right inside WhatsApp after tapping send.
+      </p>
+      <form id="medicine-form">
+        <div class="field">
+          <label for="med-items">Medicine Name(s) / Requirement</label>
+          <textarea id="med-items" rows="3" placeholder="e.g. Deworming tablet, tick/flea spot-on, or 'Sending prescription photo on WhatsApp'" required></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="med-pet">Pet Name &amp; Weight</label>
+            <input id="med-pet" type="text" placeholder="e.g. Bruno, 28 kg" required />
+          </div>
+          <div class="field">
+            <label for="med-area">Area (Patna)</label>
+            <input id="med-area" type="text" placeholder="e.g. Boring Road" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="med-owner">Your Name &amp; Phone</label>
+          <input id="med-owner" type="text" placeholder="e.g. Priya - 98765 43210" required />
+        </div>
+        <button type="submit" class="btn btn-amber btn-full">Request Medicine on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved Bookings Modal -->
+  <div class="modal" id="bookings-list-modal" role="dialog" aria-modal="true" aria-labelledby="bookings-list-title" aria-hidden="true">
+    <div class="modal-head">
+      <h2 id="bookings-list-title">My Bookings</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close bookings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="bookings-list-body"></div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div class="modal" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-title" aria-hidden="true">
+    <div class="modal-head">
+      <h2 id="install-title">Install EverLove PetCo.</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close install guide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top: 0; color: var(--muted);">Add EverLove PetCo. to your home screen so it opens full-screen like a real mobile app — even offline.</p>
+      <strong>On Android (Chrome):</strong>
+      <ol class="install-steps">
+        <li>Tap the <strong>&vellip;</strong> menu in the top-right corner.</li>
+        <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li>Tap <strong>Install</strong> to place the EverLove PetCo. icon on your phone.</li>
+      </ol>
+      <div style="height: 14px;"></div>
+      <strong>On iPhone (Safari):</strong>
+      <ol class="install-steps">
+        <li>Tap the <strong>Share</strong> icon at the bottom of Safari.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> in the top-right corner.</li>
+      </ol>
+      <div class="note-box">
+        Once published on GitHub Pages (HTTPS), Android and desktop Chrome will also show the one-tap install prompt automatically.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

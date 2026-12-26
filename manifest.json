@@ -1,0 +1,25 @@
+{
+  "name": "EverLove PetCo.",
+  "short_name": "EverLove PetCo",
+  "description": "Care • Love • Trust — Pet food, toys, bowls, and grooming booking app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#113022",
+  "background_color": "#faf7f2",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

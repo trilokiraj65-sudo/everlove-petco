@@ -10,7 +10,7 @@ const SHOP_CONFIG = {
   phoneDisplay: "+91 70913 44565",
   website: "everlovepetco.in",
   // Add your UPI ID below (e.g. "7091344565@ybl" or "everlovepetco@okaxis") to turn on direct UPI Pay + QR code
-  upiId: "",
+  upiId: "7091344565-1@centralbank",
   upiPayeeName: "EverLove PetCo.",
   // Optional: paste your free Zoho Invoice Customer Portal URL here to show a "My Invoices" button
   zohoPortalUrl: "",

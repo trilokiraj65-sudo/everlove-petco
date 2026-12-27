@@ -1738,3 +1738,232 @@ a {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* Free Auto-Bill / Receipt Modal */
+.modal-bill {
+  width: min(560px, calc(100vw - 24px));
+}
+
+.bill-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.bill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line-strong);
+  margin-bottom: 12px;
+}
+
+.bill-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bill-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  padding: 2px;
+}
+
+.bill-brand h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--pine);
+  line-height: 1.15;
+}
+
+.bill-brand small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.bill-meta {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.bill-meta strong {
+  display: block;
+  color: var(--pine);
+  font-size: 12.5px;
+}
+
+.bill-customer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+}
+
+.bill-customer span {
+  color: var(--muted);
+}
+
+.bill-customer strong {
+  color: var(--pine);
+}
+
+.bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.bill-table th {
+  text-align: left;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 6px 4px;
+}
+
+.bill-table th:last-child,
+.bill-table td:last-child {
+  text-align: right;
+}
+
+.bill-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: top;
+}
+
+.bill-totals {
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+.bill-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  color: var(--muted);
+}
+
+.bill-totals-row.grand {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--pine);
+  border-top: 1px solid var(--line-strong);
+  margin-top: 6px;
+  padding-top: 8px;
+}
+
+.bill-footer-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.upi-pay-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--pine-tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.upi-pay-box p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--pine);
+}
+
+.upi-qr {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 10px;
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px;
+  border: 1px solid var(--line);
+}
+
+.bill-actions {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .bill-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+.bill-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .bill-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Clean PDF Print Mode */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #bill-modal,
+  #bill-modal #bill-sheet-print,
+  #bill-modal #bill-sheet-print * {
+    visibility: visible !important;
+  }
+  #bill-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+  #bill-modal .no-print {
+    display: none !important;
+  }
+  #bill-modal #bill-sheet-print {
+    border: 1px solid #d4d4d4 !important;
+    border-radius: 8px !important;
+    margin: 20px auto !important;
+    max-width: 680px !important;
+  }
+}

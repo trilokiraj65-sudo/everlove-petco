@@ -3,10 +3,17 @@
 // =====================================================
 const SHOP_CONFIG = {
   brandName: "EverLove PetCo.",
+  enterpriseName: "PREMIER PROSERVE SOLUTIONS",
+  udyamNumber: "UDYAM-BR-26-0194424",
   location: "Patna, Bihar",
   whatsappNumber: "917091344565",
   phoneDisplay: "+91 70913 44565",
   website: "everlovepetco.in",
+  // Add your UPI ID below (e.g. "7091344565@ybl" or "everlovepetco@okaxis") to turn on direct UPI Pay + QR code
+  upiId: "",
+  upiPayeeName: "EverLove PetCo.",
+  // Optional: paste your free Zoho Invoice Customer Portal URL here to show a "My Invoices" button
+  zohoPortalUrl: "",
   freeDeliveryThreshold: 1500,
   deliveryFee: 80,
   gstRate: 0.18,
@@ -307,6 +314,153 @@ function escapeHTML(str) {
 
 function getWhatsAppUrl(message) {
   return `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+function generateBillId() {
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const rand = String(Math.floor(100 + Math.random() * 900));
+  return `ELP-${yy}${mm}${dd}-${rand}`;
+}
+
+function formatBillDate() {
+  return new Date().toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function buildUpiUrl(amount, note) {
+  const params = new URLSearchParams({
+    pa: SHOP_CONFIG.upiId,
+    pn: SHOP_CONFIG.upiPayeeName,
+    tn: note,
+    cu: "INR",
+  });
+  if (amount && amount > 0) {
+    params.set("am", String(Number(amount).toFixed(2)));
+  }
+  return `upi://pay?${params.toString()}`;
+}
+
+function openBillModal(bill) {
+  const hasUpi = Boolean(SHOP_CONFIG.upiId && SHOP_CONFIG.upiId.trim());
+  const upiAmount = bill.upiAmount || 0;
+  const upiNote = `EverLove PetCo ${bill.billId}`;
+  const upiUrl = hasUpi ? buildUpiUrl(upiAmount, upiNote) : "";
+  const qrUrl = hasUpi
+    ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`
+    : "";
+
+  const rowsHtml = bill.items
+    .map(
+      (item) => `
+        <tr>
+          <td>
+            <strong>${escapeHTML(item.name)}</strong>
+            ${item.meta ? `<div style="font-size:11.5px;color:var(--muted);">${escapeHTML(item.meta)}</div>` : ""}
+          </td>
+          <td>${escapeHTML(item.qty)}</td>
+          <td>${escapeHTML(item.amountText)}</td>
+        </tr>
+      `
+    )
+    .join("");
+
+  const totalsHtml = bill.totals
+    .map(
+      (row) => `
+        <div class="bill-totals-row ${row.grand ? "grand" : ""}">
+          <span>${escapeHTML(row.label)}</span>
+          <span>${escapeHTML(row.value)}</span>
+        </div>
+      `
+    )
+    .join("");
+
+  const upiBlockHtml = hasUpi
+    ? `
+      <div class="upi-pay-box no-print">
+        <p><strong>Pay via UPI — ₹0 Fee</strong><br /><span style="font-size:12px;color:var(--muted);">UPI ID: ${escapeHTML(SHOP_CONFIG.upiId)}</span></p>
+        <img class="upi-qr" src="${qrUrl}" alt="Scan to pay EverLove PetCo. via UPI" loading="lazy" />
+        <a class="btn btn-primary btn-sm" href="${upiUrl}">Open PhonePe / GPay / Paytm</a>
+      </div>
+    `
+    : `
+      <div class="upi-pay-box no-print">
+        <p style="margin:0;"><strong>Free UPI Payment (₹0 Fee)</strong><br /><span style="font-size:12.5px;color:var(--muted);">Tap <strong>Send Bill on WhatsApp</strong> below to receive our UPI QR / ID and confirm your ${escapeHTML(bill.typeLabel.toLowerCase())}.</span></p>
+      </div>
+    `;
+
+  const zohoBtnHtml = SHOP_CONFIG.zohoPortalUrl
+    ? `<a class="btn btn-outline btn-sm btn-full" href="${escapeHTML(SHOP_CONFIG.zohoPortalUrl)}" target="_blank" rel="noopener">My Invoices (Zoho)</a>`
+    : "";
+
+  document.getElementById("bill-modal-title").textContent = `${bill.typeLabel} Ready`;
+  document.getElementById("bill-modal-body").innerHTML = `
+    <div class="bill-sheet" id="bill-sheet-print">
+      <div class="bill-header">
+        <div class="bill-brand">
+          <img src="./assets/logo-trimmed.png" alt="EverLove PetCo." />
+          <div>
+            <h3>${escapeHTML(SHOP_CONFIG.brandName)}</h3>
+            <small>Unit of ${escapeHTML(SHOP_CONFIG.enterpriseName)}</small>
+            <small>${escapeHTML(SHOP_CONFIG.location)} &middot; ${escapeHTML(SHOP_CONFIG.phoneDisplay)}</small>
+          </div>
+        </div>
+        <div class="bill-meta">
+          <strong>${escapeHTML(bill.billId)}</strong>
+          <span>${escapeHTML(bill.date)}</span>
+          <span>${escapeHTML(bill.typeLabel)}</span>
+        </div>
+      </div>
+
+      <div class="bill-customer">
+        <div><span>Customer:</span><br /><strong>${escapeHTML(bill.customerName)}</strong></div>
+        <div><span>Area / Address:</span><br /><strong>${escapeHTML(bill.area)}</strong></div>
+        ${bill.petInfo ? `<div><span>Pet:</span><br /><strong>${escapeHTML(bill.petInfo)}</strong></div>` : ""}
+        ${bill.slotInfo ? `<div><span>Schedule:</span><br /><strong>${escapeHTML(bill.slotInfo)}</strong></div>` : ""}
+      </div>
+
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>Item / Service</th>
+            <th>Qty</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+
+      <div class="bill-totals">${totalsHtml}</div>
+
+      <p class="bill-footer-note">
+        Udyam Reg: ${escapeHTML(SHOP_CONFIG.udyamNumber)} &middot; ${escapeHTML(SHOP_CONFIG.website)}<br />
+        Thank you for choosing ${escapeHTML(SHOP_CONFIG.brandName)} (Care &bull; Love &bull; Trust)
+      </p>
+    </div>
+
+    ${upiBlockHtml}
+
+    <div class="bill-actions no-print">
+      <a class="btn btn-amber btn-full" href="${getWhatsAppUrl(bill.whatsappText)}" target="_blank" rel="noopener">
+        Send Bill on WhatsApp
+      </a>
+      <div class="bill-actions-row">
+        <button type="button" class="btn btn-outline btn-sm" id="print-bill-btn">Print / Save PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" id="close-bill-done-btn">Done</button>
+      </div>
+      ${zohoBtnHtml}
+    </div>
+  `;
+
+  document.getElementById("print-bill-btn").addEventListener("click", () => window.print());
+  document.getElementById("close-bill-done-btn").addEventListener("click", closeAllOverlays);
+  openOverlay("bill-modal");
 }
 
 let toastTimer = null;
@@ -872,9 +1026,15 @@ function init() {
     const note = document.getElementById("order-note").value.trim();
     const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
     const delivery = subtotal >= SHOP_CONFIG.freeDeliveryThreshold ? 0 : SHOP_CONFIG.deliveryFee;
+    const total = subtotal + delivery;
+    const billId = generateBillId();
+    const date = formatBillDate();
 
     const lines = [
-      `Hi ${SHOP_CONFIG.brandName}! I'd like a doorstep delivery order:`,
+      `🧾 ${SHOP_CONFIG.brandName.toUpperCase()} — Order / Bill`,
+      `(A unit of ${SHOP_CONFIG.enterpriseName})`,
+      `Bill ID: ${billId}`,
+      `Date: ${date}`,
       "",
       ...state.cart.map(
         (i) => `• ${i.name} (${i.variantLabel}) x${i.qty} = ${formatPrice(i.price * i.qty)}`
@@ -882,14 +1042,36 @@ function init() {
       "",
       `Subtotal: ${formatPrice(subtotal)}`,
       `Doorstep Delivery: ${delivery === 0 ? "FREE" : formatPrice(delivery)}`,
-      `Total: ${formatPrice(subtotal + delivery)}`,
-      `Name: ${customerName}`,
-      `Delivery Area: ${area}`,
+      `Total Payable: ${formatPrice(total)}`,
+      "",
+      `Customer: ${customerName}`,
+      `Area: ${area}`,
+      `Payment: Free UPI (₹0 fee)`,
     ];
     if (note) lines.push(`Note: ${note}`);
+    if (SHOP_CONFIG.upiId) lines.push(`UPI ID: ${SHOP_CONFIG.upiId}`);
+    lines.push("", "(Please share payment screenshot here once paid!)");
 
-    window.open(getWhatsAppUrl(lines.join("\n")), "_blank", "noopener");
-    showToast("Opening WhatsApp with your delivery order!");
+    openBillModal({
+      billId,
+      date,
+      typeLabel: "Order Bill",
+      customerName,
+      area,
+      upiAmount: total,
+      items: state.cart.map((i) => ({
+        name: i.name,
+        meta: i.variantLabel,
+        qty: String(i.qty),
+        amountText: formatPrice(i.price * i.qty),
+      })),
+      totals: [
+        { label: "Subtotal", value: formatPrice(subtotal) },
+        { label: "Doorstep Delivery", value: delivery === 0 ? "FREE" : formatPrice(delivery) },
+        { label: "Total Payable", value: formatPrice(total), grand: true },
+      ],
+      whatsappText: lines.join("\n"),
+    });
   });
 
   // Bookings list modal
@@ -915,13 +1097,18 @@ function init() {
     e.preventDefault();
     const serviceId = document.getElementById("book-service").value;
     const service = BOOKABLE_SERVICES.find((s) => s.id === serviceId) || BOOKABLE_SERVICES[0];
-    const { base, gst, total } = calcServiceTotal(service);
+    const billId = generateBillId();
+    const billDate = formatBillDate();
+    const prefix = service.pricePrefix ? service.pricePrefix : "";
+    const priceText = service.gstApplicable
+      ? `${prefix}${formatPrice(service.price)} ${service.unit} + 18% GST`
+      : `${prefix}${formatPrice(service.price)} (${service.unit})`;
+
     const booking = {
       id: Date.now(),
+      billId,
       serviceName: service.name,
-      basePrice: base,
-      gstAmount: gst,
-      totalPrice: total,
+      basePrice: service.price,
       gstApplicable: service.gstApplicable,
       petName: document.getElementById("book-pet-name").value.trim(),
       breed: document.getElementById("book-breed").value.trim(),
@@ -935,14 +1122,49 @@ function init() {
     updateBookingsBadges();
     e.target.reset();
     updateBookingPriceSummary();
-    closeAllOverlays();
-    showToast(`Booked ${service.name} for ${booking.petName}!`);
 
-    const priceLine = service.gstApplicable
-      ? `${formatPrice(base)} + 18% GST (${formatPrice(gst)}) = ${formatPrice(total)}`
-      : `${formatPrice(base)}`;
-    const msg = `Hi ${SHOP_CONFIG.brandName}! I'd like to book a doorstep service:\n• Service: ${booking.serviceName}\n• Pricing: ${priceLine}\n• Pet: ${booking.petName} (${booking.breed})\n• Start Date: ${booking.date}\n• Slot: ${booking.time}\n• Area/Address: ${booking.address}\n• Contact: ${booking.owner}`;
-    window.open(getWhatsAppUrl(msg), "_blank", "noopener");
+    const lines = [
+      `🧾 ${SHOP_CONFIG.brandName.toUpperCase()} — Service Booking Bill`,
+      `(A unit of ${SHOP_CONFIG.enterpriseName})`,
+      `Bill ID: ${billId}`,
+      `Date: ${billDate}`,
+      "",
+      `• Service: ${booking.serviceName}`,
+      `• Pricing: ${priceText}`,
+      `• Pet: ${booking.petName} (${booking.breed})`,
+      `• Start Date: ${booking.date}`,
+      `• Slot: ${booking.time}`,
+      "",
+      `Customer: ${booking.owner}`,
+      `Area: ${booking.address}`,
+      `Payment: Free UPI (₹0 fee)`,
+    ];
+    if (SHOP_CONFIG.upiId) lines.push(`UPI ID: ${SHOP_CONFIG.upiId}`);
+    lines.push("", "(Please share payment screenshot here once confirmed!)");
+
+    openBillModal({
+      billId,
+      date: billDate,
+      typeLabel: "Booking Bill",
+      customerName: booking.owner,
+      area: booking.address,
+      petInfo: `${booking.petName} (${booking.breed})`,
+      slotInfo: `${booking.date} | ${booking.time}`,
+      upiAmount: service.gstApplicable ? 0 : service.price,
+      items: [
+        {
+          name: booking.serviceName,
+          meta: service.gstApplicable ? `${service.unit} · + 18% GST` : service.unit,
+          qty: "1",
+          amountText: `${prefix}${formatPrice(service.price)}${service.gstApplicable ? " + GST" : ""}`,
+        },
+      ],
+      totals: [
+        { label: service.gstApplicable ? "Base Rate (+ 18% GST applicable)" : "Total Payable", value: priceText, grand: true },
+      ],
+      whatsappText: lines.join("\n"),
+    });
+    showToast(`Bill ${billId} created for ${booking.petName}!`);
   });
 
   // Install button

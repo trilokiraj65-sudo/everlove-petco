@@ -115,22 +115,6 @@ const SERVICES = [
     actionType: "shop",
     ctaLabel: "Browse Catalog",
   },
-  {
-    id: "vet-medicine",
-    name: "Veterinary Medicine Delivery",
-    category: "Delivery",
-    badge: "Up to 20% Off",
-    featured: false,
-    price: 0,
-    unit: "",
-    customPriceLabel: "Up to 20% Off",
-    customSubLabel: "Vet-approved prescriptions",
-    gstApplicable: false,
-    description: "Genuine, vet-approved prescription medicines delivered to your doorstep with customer savings.",
-    bullets: ["Vet-approved prescriptions", "Up to 20% customer discount", "Send prescription on WhatsApp"],
-    actionType: "medicine",
-    ctaLabel: "Request Meds",
-  },
 ];
 
 const PRODUCTS = [
@@ -812,33 +796,12 @@ function init() {
       openBookingModal(btn.dataset.serviceId);
     } else if (action === "shop") {
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
-    } else if (action === "medicine") {
-      openOverlay("medicine-modal");
     }
   });
 
   // Hero ₹99 trial walk CTA
   document.getElementById("hero-trial-cta").addEventListener("click", () => {
     openBookingModal("trial-walk");
-  });
-
-  // Medicine modal triggers
-  ["open-medicine-btn", "footer-medicine-link"].forEach((id) => {
-    document.getElementById(id).addEventListener("click", () => openOverlay("medicine-modal"));
-  });
-
-  // Medicine form submit
-  document.getElementById("medicine-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const items = document.getElementById("med-items").value.trim();
-    const pet = document.getElementById("med-pet").value.trim();
-    const area = document.getElementById("med-area").value.trim();
-    const owner = document.getElementById("med-owner").value.trim();
-    const msg = `Hi ${SHOP_CONFIG.brandName}! I need Vet-Approved Medicine Delivery (up to 20% off):\n• Medicines / Prescription: ${items}\n• Pet: ${pet}\n• Area: ${area}\n• Contact: ${owner}\n\n(I will attach the prescription photo here if required.)`;
-    e.target.reset();
-    closeAllOverlays();
-    window.open(getWhatsAppUrl(msg), "_blank", "noopener");
-    showToast("Opening WhatsApp for medicine request!");
   });
 
   // Booking service dropdown updates GST summary

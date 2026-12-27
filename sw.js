@@ -1,4 +1,4 @@
-const CACHE_NAME = "everlove-petco-v5";
+const CACHE_NAME = "everlove-petco-v6";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

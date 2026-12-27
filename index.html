@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>EverLove PetCo. — Doorstep Pet Care &amp; Delivery (Patna)</title>
-  <meta name="description" content="EverLove PetCo. (Patna, Bihar) — doorstep dog walking, VIP walking + grooming bundles, obedience training, home-style pet boarding, free pet food delivery on ₹1,500+, and vet-approved medicine delivery up to 20% off." />
+  <meta name="description" content="EverLove PetCo. (Patna, Bihar) — doorstep dog walking, VIP walking + grooming bundles, obedience training, home-style pet boarding, and free pet food delivery on ₹1,500+." />
   <meta name="theme-color" content="#113022" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -38,7 +38,6 @@
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#services">Services</a>
         <a href="#shop">Delivery Shop</a>
-        <a href="#medicine">Vet Medicines</a>
         <a href="#promise">Our Promise</a>
       </nav>
 
@@ -82,7 +81,7 @@
           <p class="hero-eyebrow">100% Doorstep Service &middot; Patna, Bihar</p>
           <h1 class="hero-title">Loving pet care delivered right to your <em>doorstep.</em></h1>
           <p class="hero-copy">
-            We come straight to your home for dog walking (20 min each walk), doorstep grooming, obedience training, home-style boarding, pet food delivery, and vet-approved medicines.
+            We come straight to your home for dog walking (20 min each walk), doorstep grooming, obedience training, home-style boarding, and pet food &amp; accessories delivery.
           </p>
 
           <div class="hero-actions">
@@ -91,7 +90,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <button type="button" class="btn btn-amber" id="hero-trial-cta">₹99 Trial Walk</button>
-            <a href="#shop" class="btn btn-outline" id="hero-shop-cta">Order Food &amp; Meds</a>
+            <a href="#shop" class="btn btn-outline" id="hero-shop-cta">Order Food &amp; Toys</a>
           </div>
 
           <div class="hero-trust">
@@ -105,7 +104,7 @@
             </span>
             <span class="hero-trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              Up to 20% off vet medicines
+              Direct WhatsApp booking
             </span>
           </div>
         </div>
@@ -147,19 +146,6 @@
         </div>
 
         <div class="service-cards-grid" id="services-grid" aria-live="polite"></div>
-
-        <div class="delivery-callout" id="medicine">
-          <div>
-            <h3>Veterinary Medicine Delivery &mdash; Up to 20% Off</h3>
-            <p>
-              Vet-approved prescription medicines delivered right to your doorstep in Patna. Tap below to send your medicine name or prescription details directly on WhatsApp.
-            </p>
-          </div>
-          <div class="delivery-callout-actions">
-            <button type="button" class="btn btn-amber" id="open-medicine-btn">Request Medicines</button>
-            <a href="tel:+917091344565" class="btn btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.35);">Call Now</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -216,7 +202,7 @@
           <div class="value-block">
             <p class="value-num">01</p>
             <h3>Care</h3>
-            <p>Safe dog walking, gentle doorstep grooming, patient obedience training, and vet-approved medicines handled carefully.</p>
+            <p>Safe dog walking, gentle doorstep grooming, patient obedience training, and thoughtful home delivery handled carefully.</p>
           </div>
 
           <div class="value-block">
@@ -256,7 +242,6 @@
             <li><a href="#services">Doorstep Grooming &amp; Boarding</a></li>
             <li><a href="#services">Obedience Training (12 Sessions)</a></li>
             <li><a href="#shop">Food &amp; Accessories Delivery</a></li>
-            <li><button type="button" id="footer-medicine-link">Vet Medicine Delivery (20% Off)</button></li>
           </ul>
         </div>
 
@@ -413,42 +398,6 @@
           <input id="book-owner" type="text" placeholder="e.g. Arjun - 98765 43210" required />
         </div>
         <button type="submit" class="btn btn-primary btn-full">Confirm &amp; Send via WhatsApp</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Vet Medicine Request Modal -->
-  <div class="modal" id="medicine-modal" role="dialog" aria-modal="true" aria-labelledby="medicine-modal-title" aria-hidden="true">
-    <div class="modal-head">
-      <h2 id="medicine-modal-title">Vet Medicine Delivery</h2>
-      <button type="button" class="close-btn" data-close-all aria-label="Close medicine request">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <p style="margin-top: 0; color: var(--muted); font-size: 14px;">
-        Vet-approved prescription medicines delivered to your home with <strong>up to 20% discount</strong>. You can attach your prescription photo right inside WhatsApp after tapping send.
-      </p>
-      <form id="medicine-form">
-        <div class="field">
-          <label for="med-items">Medicine Name(s) / Requirement</label>
-          <textarea id="med-items" rows="3" placeholder="e.g. Deworming tablet, tick/flea spot-on, or 'Sending prescription photo on WhatsApp'" required></textarea>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="med-pet">Pet Name &amp; Weight</label>
-            <input id="med-pet" type="text" placeholder="e.g. Bruno, 28 kg" required />
-          </div>
-          <div class="field">
-            <label for="med-area">Area (Patna)</label>
-            <input id="med-area" type="text" placeholder="e.g. Boring Road" required />
-          </div>
-        </div>
-        <div class="field">
-          <label for="med-owner">Your Name &amp; Phone</label>
-          <input id="med-owner" type="text" placeholder="e.g. Priya - 98765 43210" required />
-        </div>
-        <button type="submit" class="btn btn-amber btn-full">Request Medicine on WhatsApp</button>
       </form>
     </div>
   </div>

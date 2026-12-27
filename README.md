@@ -11,7 +11,6 @@ Doorstep pet care and home delivery — works on Android, iPhone, and desktop, a
 - **Obedience & Behavior Training** — ₹7,500 for 12-session pack (+ 18% GST) (leash manners, jumping, biting, barking correction)
 - **Home-Style Pet Boarding** — ₹750 per day (+ 18% GST)
 - **Pet Food & Accessories Delivery** — Free doorstep delivery on orders of ₹1,500 and above
-- **Veterinary Medicine Delivery** — Vet-approved prescription medicine delivery with up to 20% discount
 
 ## Official Contact Configured
 - **Call / WhatsApp:** `+91 70913 44565`

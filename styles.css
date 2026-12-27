@@ -1967,3 +1967,42 @@ a {
     max-width: 680px !important;
   }
 }
+
+/* Social Follow Strip */
+.social-strip {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+@media (min-width: 780px) {
+  .social-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.social-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--pine);
+}
+
+.social-strip span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.social-strip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

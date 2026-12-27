@@ -14,6 +14,10 @@ const SHOP_CONFIG = {
   upiPayeeName: "EverLove PetCo.",
   // Optional: paste your free Zoho Invoice Customer Portal URL here to show a "My Invoices" button
   zohoPortalUrl: "",
+  instagramUrl: "https://instagram.com/everlove_pet_co",
+  youtubeUrl: "https://www.youtube.com/@EVERLOVEPETCO",
+  facebookUrl: "",
+  websiteOffer: "10% OFF on service charge (Website Booking)",
   freeDeliveryThreshold: 1500,
   deliveryFee: 80,
   gstRate: 0.18,
@@ -922,6 +926,19 @@ function init() {
   document.getElementById("footer-whatsapp-link").href = getWhatsAppUrl(
     `Hi ${SHOP_CONFIG.brandName}! I'd like to inquire about your doorstep pet services in ${SHOP_CONFIG.location}.`
   );
+  if (SHOP_CONFIG.facebookUrl) {
+    const fbFooterItem = document.getElementById("footer-facebook-item");
+    const fbFooterLink = document.getElementById("footer-facebook-link");
+    const fbBtn = document.getElementById("social-facebook-btn");
+    if (fbFooterItem && fbFooterLink) {
+      fbFooterLink.href = SHOP_CONFIG.facebookUrl;
+      fbFooterItem.hidden = false;
+    }
+    if (fbBtn) {
+      fbBtn.href = SHOP_CONFIG.facebookUrl;
+      fbBtn.hidden = false;
+    }
+  }
 
   renderServices();
   renderProducts();
@@ -1131,6 +1148,7 @@ function init() {
       "",
       `• Service: ${booking.serviceName}`,
       `• Pricing: ${priceText}`,
+      `• Website Offer: ${SHOP_CONFIG.websiteOffer}`,
       `• Pet: ${booking.petName} (${booking.breed})`,
       `• Start Date: ${booking.date}`,
       `• Slot: ${booking.time}`,
@@ -1160,6 +1178,7 @@ function init() {
         },
       ],
       totals: [
+        { label: "Website Booking Offer", value: "10% OFF on service charge" },
         { label: service.gstApplicable ? "Base Rate (+ 18% GST applicable)" : "Total Payable", value: priceText, grand: true },
       ],
       whatsappText: lines.join("\n"),

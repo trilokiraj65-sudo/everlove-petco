@@ -8,7 +8,7 @@ Doorstep pet care and home delivery — works on Android, iPhone, and desktop, a
 - **Dog Walking (< 5 km)** — Starting at ₹5,499/month (+ 18% GST), 20 min walk time each time
 - **VIP Bundle (Walking + Grooming)** — Starting at ₹7,499/month (+ 18% GST), 20 min walk time each time
 - **Doorstep Pet Grooming** — ₹1,499 per session (+ 18% GST)
-- **Obedience & Behavior Training** — ₹7,500 for 12-session pack (+ 18% GST) (leash manners, jumping, biting, barking correction)
+- **Obedience & Behavior Training** — ₹7,500 (+ 18% GST) (leash manners, jumping, biting, barking correction)
 - **Home-Style Pet Boarding** — ₹750 per day (+ 18% GST)
 - **Pet Food & Accessories Delivery** — Free doorstep delivery on orders of ₹1,500 and above
 

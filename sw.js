@@ -1,10 +1,12 @@
-const CACHE_NAME = "everlove-petco-v15";
+const CACHE_NAME = "everlove-petco-v16";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.json",
+  "./favicon.ico",
+  "./assets/favicon-48.png",
   "./assets/logo-trimmed.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",

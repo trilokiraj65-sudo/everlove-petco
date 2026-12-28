@@ -1,27 +1,49 @@
 // =====================================================
-// EverLove PetCo. — Official Shop & Service Settings
+// EverLove PetCo. — Easy-to-Edit Settings (SHOP_CONFIG)
 // =====================================================
+// Edit your prices, offers, phone number, UPI ID, or
+// social links right here — no need to touch HTML.
 const SHOP_CONFIG = {
+  // --- Business Identity ---
   brandName: "EverLove PetCo.",
   enterpriseName: "PREMIER PROSERVE SOLUTIONS",
   udyamNumber: "UDYAM-BR-26-0194424",
   location: "Patna, Bihar",
+  website: "everlovepetco.in",
+
+  // --- Phone & WhatsApp (no + or spaces for whatsappNumber) ---
   whatsappNumber: "917091344565",
   phoneDisplay: "+91 70913 44565",
-  website: "everlovepetco.in",
-  // Add your UPI ID below (e.g. "7091344565@ybl" or "everlovepetco@okaxis") to turn on direct UPI Pay + QR code
-  upiId: "7091344565-1@centralbank",
-  upiPayeeName: "EverLove PetCo.",
-  // Optional: paste your free Zoho Invoice Customer Portal URL here to show a "My Invoices" button
-  zohoPortalUrl: "",
+
+  // --- Social Links ---
   instagramUrl: "https://instagram.com/everlove_pet_co",
   youtubeUrl: "https://www.youtube.com/@EVERLOVEPETCO",
-  facebookUrl: "",
+  facebookUrl: "", // Optional: paste your Facebook Page URL later
+
+  // --- Offers & Delivery ---
+  offerBarText: "20-minute trial walk for ₹99",
+  // Shown in booking bill & WhatsApp message (let us know before removing)
   websiteOffer: "10% OFF on service charge (Website Booking)",
-  freeDeliveryThreshold: 1500,
-  deliveryFee: 80,
-  gstRate: 0.18,
+  freeDeliveryThreshold: 1500, // Free delivery on orders of ₹1,500+
+  deliveryFee: 80,             // Delivery fee below ₹1,500
+  gstRate: 0.18,               // 18% GST note on applicable services
   currencySymbol: "₹",
+
+  // --- Service Prices (shown on cards, dropdown & bills) ---
+  prices: {
+    trialWalk: 99,
+    dogWalking: 5499,
+    vipBundle: 7499,
+    doorstepGrooming: 1499,
+    obedienceTraining: 7500,
+    homeBoarding: 750,
+  },
+
+  // --- UPI Payment (receive-only, ₹0 fee) ---
+  upiId: "7091344565-1@centralbank",
+  upiPayeeName: "EverLove PetCo.",
+  // Optional: paste your free Zoho Invoice Customer Portal URL here
+  zohoPortalUrl: "",
 };
 
 const SERVICES = [
@@ -31,7 +53,7 @@ const SERVICES = [
     category: "Walking & Bundles",
     badge: "Best First Step",
     featured: true,
-    price: 99,
+    price: SHOP_CONFIG.prices.trialWalk,
     unit: "first walk",
     gstApplicable: false,
     description: "Try our calm, safe doorstep dog walking service (20 min walk time) before choosing a monthly plan.",
@@ -45,7 +67,7 @@ const SERVICES = [
     category: "Walking & Bundles",
     badge: "Monthly Plan",
     featured: false,
-    price: 5499,
+    price: SHOP_CONFIG.prices.dogWalking,
     unit: "/ month",
     pricePrefix: "Starting at ",
     gstApplicable: true,
@@ -60,7 +82,7 @@ const SERVICES = [
     category: "Walking & Bundles",
     badge: "Most Popular",
     featured: true,
-    price: 7499,
+    price: SHOP_CONFIG.prices.vipBundle,
     unit: "/ month",
     pricePrefix: "Starting at ",
     gstApplicable: true,
@@ -75,7 +97,7 @@ const SERVICES = [
     category: "Grooming",
     badge: "At Your Home",
     featured: false,
-    price: 1499,
+    price: SHOP_CONFIG.prices.doorstepGrooming,
     unit: "/ session",
     gstApplicable: true,
     description: "Stress-free grooming right at your home — no travel, no salon cages, gentle handling.",
@@ -89,7 +111,7 @@ const SERVICES = [
     category: "Training & Boarding",
     badge: "Home Training",
     featured: false,
-    price: 7500,
+    price: SHOP_CONFIG.prices.obedienceTraining,
     unit: "training pack",
     gstApplicable: true,
     description: "Structured home training focused on leash manners, jumping, biting, and barking correction.",
@@ -103,29 +125,13 @@ const SERVICES = [
     category: "Training & Boarding",
     badge: "Cage-Free Care",
     featured: false,
-    price: 750,
+    price: SHOP_CONFIG.prices.homeBoarding,
     unit: "/ day",
     gstApplicable: true,
     description: "Warm, home-style boarding with regular walks, meal routines, and attentive care while you travel.",
     bullets: ["Comfortable home environment", "Regular walks & meal routines", "Loving supervision"],
     actionType: "book",
     ctaLabel: "Book Boarding",
-  },
-  {
-    id: "food-delivery",
-    name: "Pet Food & Accessories Delivery",
-    category: "Delivery",
-    badge: "Free ₹1,500+",
-    featured: false,
-    price: 1500,
-    unit: "free delivery threshold",
-    customPriceLabel: "Free Delivery",
-    customSubLabel: "On orders of ₹1,500 and above",
-    gstApplicable: false,
-    description: "Quality dog food, treats, toys, and bowls delivered straight to your doorstep in Patna.",
-    bullets: ["Free doorstep delivery ₹1,500+", "Fast home delivery in Patna", "Quick WhatsApp ordering"],
-    actionType: "shop",
-    ctaLabel: "Browse Catalog",
   },
 ];
 
@@ -135,8 +141,6 @@ const PRODUCTS = [
     name: "Signature Chicken & Rice Kibble",
     category: "Food & Treats",
     pet: "Dogs",
-    rating: 4.9,
-    reviews: 124,
     image: "./assets/prod_pouch.jpg",
     shortDesc: "Slow-baked daily nutrition for healthy coats, digestion, and energy.",
     description:
@@ -152,8 +156,6 @@ const PRODUCTS = [
     name: "Wholesome Daily Meal Bites",
     category: "Food & Treats",
     pet: "All Dogs",
-    rating: 4.8,
-    reviews: 86,
     image: "./assets/prod_kibble.jpg",
     shortDesc: "Crunchy high-protein kibble bites enriched with omega-3 and prebiotics.",
     description:
@@ -169,8 +171,6 @@ const PRODUCTS = [
     name: "Braided Cotton Tug Rope",
     category: "Toys & Play",
     pet: "Dogs",
-    rating: 4.7,
-    reviews: 63,
     image: "./assets/prod_rope.jpg",
     shortDesc: "Tightly woven natural cotton rope that cleans teeth during playtime.",
     description:
@@ -185,8 +185,6 @@ const PRODUCTS = [
     name: "Woven Amber Plush Bone",
     category: "Toys & Play",
     pet: "All Pets",
-    rating: 4.8,
-    reviews: 52,
     image: "./assets/prod_plush.jpg",
     shortDesc: "Soft linen-blend cuddle bone with a gentle squeaker for calm play.",
     description:
@@ -201,8 +199,6 @@ const PRODUCTS = [
     name: "Smooth Hardwood Chew Dumbbell",
     category: "Toys & Play",
     pet: "Dogs",
-    rating: 4.6,
-    reviews: 41,
     image: "./assets/prod_chew.jpg",
     shortDesc: "Splinter-resistant smooth wooden chew toy to satisfy natural chewing.",
     description:
@@ -217,8 +213,6 @@ const PRODUCTS = [
     name: "Matte Pine Ceramic Bowl",
     category: "Bowls & Gear",
     pet: "All Pets",
-    rating: 4.9,
-    reviews: 98,
     image: "./assets/prod_bowl.jpg",
     shortDesc: "Heavyweight stoneware food & water bowl that stays put on tile floors.",
     description:
@@ -233,8 +227,6 @@ const PRODUCTS = [
     name: "Puppy & Adult Starter Meal Kit",
     category: "Food & Treats",
     pet: "Dogs",
-    rating: 4.9,
-    reviews: 74,
     image: "./assets/food.jpg",
     shortDesc: "Resealable kibble pouch paired with a ceramic serving bowl and scoop.",
     description:
@@ -249,8 +241,6 @@ const PRODUCTS = [
     name: "Botanical Bath & Coat Care Kit",
     category: "Grooming",
     pet: "All Pets",
-    rating: 4.9,
-    reviews: 57,
     image: "./assets/grooming.jpg",
     shortDesc: "Mild oat & aloe shampoo with a soft absorbent towel for home baths.",
     description:
@@ -304,11 +294,6 @@ function formatPrice(amount) {
   return `${SHOP_CONFIG.currencySymbol}${Number(Math.round(amount)).toLocaleString("en-IN")}`;
 }
 
-function calcServiceTotal(service) {
-  const gst = service.gstApplicable ? Math.round(service.price * SHOP_CONFIG.gstRate) : 0;
-  return { base: service.price, gst, total: service.price + gst };
-}
-
 function escapeHTML(str) {
   return String(str).replace(/[&<>"']/g, (ch) => {
     const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -318,6 +303,78 @@ function escapeHTML(str) {
 
 function getWhatsAppUrl(message) {
   return `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+function isAppInstalled() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function syncInstallButtons() {
+  const hide = isAppInstalled();
+  ["install-app-btn", "footer-install-link"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === "BUTTON" && id === "footer-install-link") {
+      el.parentElement.hidden = hide;
+    } else {
+      el.hidden = hide;
+    }
+  });
+}
+
+function syncOfflineBanner() {
+  const banner = document.getElementById("offline-banner");
+  if (!banner) return;
+  banner.hidden = navigator.onLine;
+}
+
+function setupPhotoPlaceholders() {
+  document.querySelectorAll(".photo-slot").forEach((slot) => {
+    const img = slot.querySelector("img");
+    if (!img) return;
+    const showPlaceholder = () => {
+      if (slot.classList.contains("is-missing")) return;
+      const label = slot.dataset.placeholderLabel || "Photo coming soon";
+      const file = slot.dataset.placeholderFile || "";
+      slot.classList.add("is-missing");
+      slot.innerHTML = `
+        <span class="photo-placeholder-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </span>
+        <span class="photo-placeholder-title">${escapeHTML(label)}</span>
+        ${file ? `<span class="photo-placeholder-file">${escapeHTML(file)}</span>` : ""}
+      `;
+    };
+    img.addEventListener("error", showPlaceholder, { once: true });
+    if (img.complete && img.naturalWidth === 0) {
+      showPlaceholder();
+    }
+  });
+}
+
+// View Routing (#shop standalone view vs main home view)
+function syncViewFromHash() {
+  const isShop = window.location.hash === "#shop";
+  document.body.classList.toggle("view-shop", isShop);
+  document.querySelectorAll(".bottom-nav a[data-nav]").forEach((a) => {
+    if (isShop) {
+      a.classList.toggle("active", a.dataset.nav === "shop");
+    } else if (window.location.hash === "#services") {
+      a.classList.toggle("active", a.dataset.nav === "services");
+    } else {
+      a.classList.toggle("active", a.dataset.nav === "home");
+    }
+  });
+  if (isShop) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 }
 
 function generateBillId() {
@@ -486,21 +543,16 @@ function renderServices() {
 
   grid.innerHTML = filtered
     .map((s) => {
-      const priceInfo = s.customPriceLabel
-        ? `<strong>${escapeHTML(s.customPriceLabel)}</strong><span>${escapeHTML(s.customSubLabel)}</span>`
-        : (() => {
-            const gstLine = s.gstApplicable
-              ? `${escapeHTML(s.unit)} &middot; + 18% GST`
-              : `${escapeHTML(s.unit)}`;
-            return `<strong>${s.pricePrefix ? escapeHTML(s.pricePrefix) : ""}${formatPrice(s.price)}</strong><span>${gstLine}</span>`;
-          })();
-
+      const gstLine = s.gstApplicable
+        ? `${escapeHTML(s.unit)} &middot; + 18% GST`
+        : `${escapeHTML(s.unit)}`;
+      const priceInfo = `<strong>${s.pricePrefix ? escapeHTML(s.pricePrefix) : ""}${formatPrice(s.price)}</strong><span>${gstLine}</span>`;
       const btnClass = s.featured ? "btn btn-amber btn-sm" : "btn btn-primary btn-sm";
       return `
         <article class="service-card ${s.featured ? "featured" : ""}">
           <div class="service-card-top">
             <span class="service-tag ${s.featured ? "amber" : ""}">${escapeHTML(s.badge)}</span>
-            <span style="font-size: 11.5px; color: var(--muted); font-weight: 600;">${escapeHTML(s.category)}</span>
+            <span style="font-size: 12px; color: var(--muted); font-weight: 600;">${escapeHTML(s.category)}</span>
           </div>
           <h3>${escapeHTML(s.name)}</h3>
           <p>${escapeHTML(s.description)}</p>
@@ -537,14 +589,14 @@ function updateBookingPriceSummary() {
 
   if (service.gstApplicable) {
     summary.innerHTML = `
-      <div class="gst-summary-row total" style="margin: 0; padding: 0; border: 0;">
+      <div class="gst-summary-row">
         <span>${escapeHTML(service.name)} (${escapeHTML(service.unit)})</span>
         <span>${service.pricePrefix ? escapeHTML(service.pricePrefix) : ""}${formatPrice(service.price)} + 18% GST</span>
       </div>
     `;
   } else {
     summary.innerHTML = `
-      <div class="gst-summary-row total" style="margin: 0; padding: 0; border: 0;">
+      <div class="gst-summary-row">
         <span>${escapeHTML(service.name)} (${escapeHTML(service.unit)})</span>
         <span>${formatPrice(service.price)}</span>
       </div>
@@ -552,7 +604,7 @@ function updateBookingPriceSummary() {
   }
 }
 
-// Rendering: Products
+// Rendering: Products (no star ratings or review counts)
 function getFilteredProducts() {
   const q = state.search.trim().toLowerCase();
   let list = PRODUCTS.filter((p) => {
@@ -570,8 +622,6 @@ function getFilteredProducts() {
     list = [...list].sort((a, b) => a.variants[0].price - b.variants[0].price);
   } else if (state.sort === "price-desc") {
     list = [...list].sort((a, b) => b.variants[0].price - a.variants[0].price);
-  } else if (state.sort === "rating") {
-    list = [...list].sort((a, b) => b.rating - a.rating);
   }
   return list;
 }
@@ -617,11 +667,6 @@ function renderProducts() {
             <span class="product-pet-tag">${escapeHTML(p.pet)}</span>
           </div>
           <div class="product-body">
-            <div class="product-rating" aria-label="Rated ${p.rating} out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>${p.rating}</span>
-              <span style="opacity: 0.6;">(${p.reviews})</span>
-            </div>
             <h3 class="product-title" data-open-detail="${p.id}">${escapeHTML(p.name)}</h3>
             <p class="product-desc">${escapeHTML(p.shortDesc)}</p>
             <div class="product-foot">
@@ -648,7 +693,7 @@ function syncCategoryChips() {
   });
 }
 
-// Cart Logic (Doorstep Delivery Only)
+// Cart Logic
 function addToCart(productId, variantIdx = 0) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
@@ -722,12 +767,14 @@ function renderCart() {
   const foot = document.getElementById("cart-footer");
   if (!state.cart.length) {
     body.innerHTML = `
-      <div class="empty-state" style="margin-top: 24px;">
-        <p style="margin: 0 0 12px; font-weight: 600; color: var(--pine);">Your delivery cart is empty</p>
-        <p style="margin: 0 0 16px; font-size: 13.5px;">Free doorstep delivery on pet food &amp; accessories orders of ₹1,500+.</p>
-        <button type="button" class="btn btn-primary btn-sm" data-close-all>Browse Delivery Catalog</button>
+      <div class="empty-state" style="margin-top: 20px;">
+        <p style="margin: 0 0 10px; font-weight: 700; color: var(--pine);">Your delivery cart is empty</p>
+        <p style="margin: 0 0 16px; font-size: 14px;">Free doorstep delivery on pet food &amp; accessories orders of ₹1,500+.</p>
+        <a href="#shop" class="btn btn-primary btn-sm" id="cart-browse-shop-btn">Browse Shop</a>
       </div>
     `;
+    const browseBtn = document.getElementById("cart-browse-shop-btn");
+    if (browseBtn) browseBtn.addEventListener("click", closeAllOverlays);
     foot.style.display = "none";
   } else {
     foot.style.display = "block";
@@ -782,7 +829,7 @@ function openOverlay(id) {
   document.body.style.overflow = "hidden";
 }
 
-// Product Detail Modal
+// Product Detail Modal (no star ratings or review counts)
 function openProductDetail(productId) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
@@ -799,15 +846,11 @@ function renderProductDetail() {
   document.getElementById("detail-title").textContent = product.name;
   document.getElementById("product-detail-body").innerHTML = `
     <img class="detail-img" src="${product.image}" alt="${escapeHTML(product.name)}" />
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px;">
-      <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber-hover);">${escapeHTML(product.category)} &middot; ${escapeHTML(product.pet)}</span>
-      <span class="product-rating" style="margin: 0;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-        ${product.rating} (${product.reviews} reviews)
-      </span>
+    <div style="margin-bottom: 6px;">
+      <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #b87914;">${escapeHTML(product.category)} &middot; ${escapeHTML(product.pet)}</span>
     </div>
-    <p style="margin: 8px 0 14px; color: var(--muted); font-size: 14.5px;">${escapeHTML(product.description)}</p>
-    <strong style="font-size: 13px; color: var(--pine);">Select size / pack:</strong>
+    <p style="margin: 8px 0 14px; color: var(--muted); font-size: 15px;">${escapeHTML(product.description)}</p>
+    <strong style="font-size: 13.5px; color: var(--pine);">Select size / pack:</strong>
     <div class="variant-row">
       ${product.variants
         .map(
@@ -820,7 +863,7 @@ function renderProductDetail() {
         .join("")}
     </div>
     <button type="button" class="btn btn-primary btn-full" id="detail-add-btn">
-      Add to Delivery Cart &mdash; ${formatPrice(variant.price)}
+      Add to Cart &mdash; ${formatPrice(variant.price)}
     </button>
   `;
 
@@ -846,8 +889,8 @@ function renderBookingsList() {
   if (!state.bookings.length) {
     container.innerHTML = `
       <div class="empty-state">
-        <p style="margin: 0 0 8px; font-weight: 600; color: var(--pine);">No bookings saved yet</p>
-        <p style="margin: 0 0 16px; font-size: 13.5px;">Book a ₹99 trial walk, monthly plan, doorstep grooming, training, or home-style boarding.</p>
+        <p style="margin: 0 0 8px; font-weight: 700; color: var(--pine);">No bookings saved yet</p>
+        <p style="margin: 0 0 16px; font-size: 14px;">Book a ₹99 trial walk, monthly plan, doorstep grooming, training, or home-style boarding.</p>
         <button type="button" class="btn btn-primary btn-sm" id="book-first-btn">Book a Service</button>
       </div>
     `;
@@ -890,6 +933,7 @@ function openBookingModal(serviceId) {
 
 // PWA Install Handling
 function setupPWA() {
+  syncInstallButtons();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {
       // Silent fallback if opened from file:// or inline preview
@@ -899,12 +943,16 @@ function setupPWA() {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     state.deferredInstallPrompt = event;
+    syncInstallButtons();
   });
 
   window.addEventListener("appinstalled", () => {
     state.deferredInstallPrompt = null;
+    syncInstallButtons();
     showToast("EverLove PetCo. installed on your device!");
   });
+
+  window.matchMedia("(display-mode: standalone)").addEventListener("change", syncInstallButtons);
 }
 
 async function handleInstallClick() {
@@ -913,6 +961,7 @@ async function handleInstallClick() {
     const result = await state.deferredInstallPrompt.userChoice;
     state.deferredInstallPrompt = null;
     if (result.outcome === "accepted") {
+      syncInstallButtons();
       showToast("Installing EverLove PetCo.…");
     }
     return;
@@ -920,31 +969,55 @@ async function handleInstallClick() {
   openOverlay("install-modal");
 }
 
+function handleShortcutParams() {
+  const params = new URLSearchParams(window.location.search);
+  const action = params.get("action");
+  if (action === "book-walk") {
+    openBookingModal("trial-walk");
+  } else if (action === "shop") {
+    window.location.hash = "#shop";
+  } else if (action === "whatsapp") {
+    window.location.href = getWhatsAppUrl(
+      `Hi ${SHOP_CONFIG.brandName}! I'd like to inquire about your doorstep pet services in ${SHOP_CONFIG.location}.`
+    );
+  }
+}
+
 // Init & Event Wiring
 function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
-  document.getElementById("footer-whatsapp-link").href = getWhatsAppUrl(
-    `Hi ${SHOP_CONFIG.brandName}! I'd like to inquire about your doorstep pet services in ${SHOP_CONFIG.location}.`
-  );
-  if (SHOP_CONFIG.facebookUrl) {
-    const fbFooterItem = document.getElementById("footer-facebook-item");
-    const fbFooterLink = document.getElementById("footer-facebook-link");
-    const fbBtn = document.getElementById("social-facebook-btn");
-    if (fbFooterItem && fbFooterLink) {
-      fbFooterLink.href = SHOP_CONFIG.facebookUrl;
-      fbFooterItem.hidden = false;
-    }
-    if (fbBtn) {
-      fbBtn.href = SHOP_CONFIG.facebookUrl;
-      fbBtn.hidden = false;
-    }
-  }
 
+  // Sync social & WhatsApp links from SHOP_CONFIG
+  const footerWa = document.getElementById("footer-whatsapp-link");
+  if (footerWa) {
+    footerWa.href = getWhatsAppUrl(
+      `Hi ${SHOP_CONFIG.brandName}! I'd like to inquire about your doorstep pet services in ${SHOP_CONFIG.location}.`
+    );
+  }
+  const igLink = document.getElementById("footer-instagram-link");
+  if (igLink && SHOP_CONFIG.instagramUrl) igLink.href = SHOP_CONFIG.instagramUrl;
+  const ytLink = document.getElementById("footer-youtube-link");
+  if (ytLink && SHOP_CONFIG.youtubeUrl) ytLink.href = SHOP_CONFIG.youtubeUrl;
+
+  syncOfflineBanner();
+  window.addEventListener("online", syncOfflineBanner);
+  window.addEventListener("offline", syncOfflineBanner);
+
+  setupPhotoPlaceholders();
   renderServices();
   renderProducts();
   renderCart();
   updateBookingsBadges();
   setupPWA();
+  syncViewFromHash();
+  window.addEventListener("hashchange", syncViewFromHash);
+  handleShortcutParams();
+
+  // Hero booking form button
+  const heroFormBtn = document.getElementById("hero-book-form-btn");
+  if (heroFormBtn) {
+    heroFormBtn.addEventListener("click", () => openBookingModal("trial-walk"));
+  }
 
   // Service filter chips
   document.getElementById("service-chips").addEventListener("click", (e) => {
@@ -963,23 +1036,15 @@ function init() {
   document.getElementById("services-grid").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-service-action]");
     if (!btn) return;
-    const action = btn.dataset.serviceAction;
-    if (action === "book") {
+    if (btn.dataset.serviceAction === "book") {
       openBookingModal(btn.dataset.serviceId);
-    } else if (action === "shop") {
-      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
     }
-  });
-
-  // Hero ₹99 trial walk CTA
-  document.getElementById("hero-trial-cta").addEventListener("click", () => {
-    openBookingModal("trial-walk");
   });
 
   // Booking service dropdown updates GST summary
   document.getElementById("book-service").addEventListener("change", updateBookingPriceSummary);
 
-  // Category chips (delivery shop)
+  // Category chips (shop)
   document.getElementById("category-chips").addEventListener("click", (e) => {
     const chip = e.target.closest(".chip");
     if (!chip) return;
@@ -1178,7 +1243,7 @@ function init() {
         },
       ],
       totals: [
-        { label: "Website Booking Offer", value: "10% OFF on service charge" },
+        { label: "Website Booking Offer", value: SHOP_CONFIG.websiteOffer },
         { label: service.gstApplicable ? "Base Rate (+ 18% GST applicable)" : "Total Payable", value: priceText, grand: true },
       ],
       whatsappText: lines.join("\n"),
@@ -1188,7 +1253,8 @@ function init() {
 
   // Install button
   ["install-app-btn", "footer-install-link"].forEach((id) => {
-    document.getElementById(id).addEventListener("click", handleInstallClick);
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", handleInstallClick);
   });
 
   // Closing overlays
@@ -1200,12 +1266,13 @@ function init() {
     if (e.key === "Escape") closeAllOverlays();
   });
 
-  // Highlight active bottom nav item on scroll
+  // Highlight active bottom nav item on scroll when on home view
   const navLinks = document.querySelectorAll(".bottom-nav a[data-nav]");
-  const sections = ["home", "services", "shop"].map((id) => document.getElementById(id));
+  const homeSections = ["home", "services"].map((id) => document.getElementById(id));
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
+        if (document.body.classList.contains("view-shop")) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             navLinks.forEach((a) => {
@@ -1216,7 +1283,7 @@ function init() {
       },
       { rootMargin: "-40% 0px -50% 0px" }
     );
-    sections.forEach((s) => s && observer.observe(s));
+    homeSections.forEach((s) => s && observer.observe(s));
   }
 }
 

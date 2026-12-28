@@ -1,4 +1,4 @@
-const CACHE_NAME = "everlove-petco-v13";
+const CACHE_NAME = "everlove-petco-v15";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,13 @@ const PRECACHE_ASSETS = [
   "./assets/logo-trimmed.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/icon-192-maskable.png",
+  "./assets/icon-512-maskable.png",
   "./assets/apple-touch-icon.png",
+  "./assets/photo-walk.jpg",
+  "./assets/photo-puppy.jpg",
+  "./assets/photo-dog-show.jpg",
+  "./assets/photo-founder.jpg",
   "./assets/food.jpg",
   "./assets/toys.jpg",
   "./assets/grooming.jpg",
@@ -61,12 +67,12 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
     );
     return;
   }
 
-  // Cache-first for images and icons
+  // Cache-first for existing images and icons
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

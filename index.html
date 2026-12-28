@@ -8,7 +8,7 @@
   <meta name="google-site-verification" content="VSKUQG2IM6ljkRQSJEuRaWmDXSEV1uw_vPcc5LC8wZs" />
   <meta name="theme-color" content="#113022" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EverLove PetCo." />
 
   <link rel="manifest" href="./manifest.json" />
@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
   <link rel="canonical" href="https://everlovepetco.in/" />
@@ -55,10 +55,18 @@
   </script>
 </head>
 <body>
-  <div class="topbar">
-    Website Offer: <strong>10% OFF on service charge</strong> when you book here &middot; 20-min trial walk <strong>₹99</strong> &middot; Free delivery <strong>₹1,500+</strong>
+  <!-- Offline Banner -->
+  <div class="offline-banner" id="offline-banner" role="status" aria-live="polite" hidden>
+    <span>You're offline. Some images may not load, but you can still call us.</span>
+    <a href="tel:+917091344565" class="offline-call-btn">Call +91 70913 44565</a>
   </div>
 
+  <!-- 1. Offer Bar -->
+  <div class="topbar">
+    <strong>20-minute trial walk for ₹99</strong>
+  </div>
+
+  <!-- 2. Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" id="brand-home-link" aria-label="EverLove PetCo. Home">
@@ -70,14 +78,22 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#services">Services</a>
-        <a href="#shop">Delivery Shop</a>
-        <a href="#promise">Our Promise</a>
+        <a href="#services" data-view-link="home">Services</a>
+        <a href="#how-it-works" data-view-link="home">How It Works</a>
+        <a href="#reviews" data-view-link="home">Reviews</a>
+        <a href="#shop" data-view-link="shop">Shop</a>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" id="open-bookings-btn" type="button" aria-label="My bookings" title="My Bookings">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a href="tel:+917091344565" class="call-us-btn" id="header-call-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Call us</span>
+        </a>
+
+        <button class="icon-btn desktop-only-action" id="open-bookings-btn" type="button" aria-label="My bookings" title="My Bookings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -86,8 +102,8 @@
           <span class="badge" id="bookings-badge" hidden>0</span>
         </button>
 
-        <button class="icon-btn" id="open-cart-btn" type="button" aria-label="Open delivery cart" title="Delivery Cart">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="icon-btn desktop-only-action" id="open-cart-btn" type="button" aria-label="Open delivery cart" title="Delivery Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -95,8 +111,8 @@
           <span class="badge" id="cart-badge" hidden>0</span>
         </button>
 
-        <button class="install-btn" id="install-app-btn" type="button" aria-label="Install app">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="install-btn" id="install-app-btn" type="button" aria-label="Install App">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -108,90 +124,196 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <p class="hero-eyebrow">100% Doorstep Service &middot; Patna, Bihar</p>
-          <h1 class="hero-title">Loving pet care delivered right to your <em>doorstep.</em></h1>
-          <p class="hero-copy">
-            We come straight to your home for dog walking (20 min each walk), doorstep grooming, obedience training, home-style boarding, and pet food &amp; accessories delivery.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#services" class="btn btn-primary" id="hero-services-cta">
-              Book a Service
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <button type="button" class="btn btn-amber" id="hero-trial-cta">₹99 Trial Walk</button>
-            <a href="#shop" class="btn btn-outline" id="hero-shop-cta">Order Food &amp; Toys</a>
+    <!-- MAIN HOME VIEW -->
+    <div id="home-view">
+      <!-- 3. Top Photo + 4. Headline & Main CTA -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-photo-frame photo-slot" data-placeholder-label="Daylight dog walking photo" data-placeholder-file="assets/photo-walk.jpg">
+            <img src="./assets/photo-walk.jpg" alt="Daylight dog walking in Patna with EverLove PetCo." class="hero-photo" />
           </div>
 
-          <div class="hero-trust">
-            <span class="hero-trust-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              Doorstep care at your home
-            </span>
-            <span class="hero-trust-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-              Free delivery on ₹1,500+ orders
-            </span>
-            <span class="hero-trust-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              Direct WhatsApp booking
-            </span>
-          </div>
-        </div>
+          <div class="hero-content">
+            <p class="hero-eyebrow">Doorstep Pet Care &middot; Patna</p>
+            <h1 class="hero-title">Walks, worth wagging for.</h1>
+            <p class="hero-copy">
+              Calm, safe dog walking (20 min each walk), doorstep grooming, obedience training, and home-style boarding — right at your home in Patna.
+            </p>
 
-        <div class="hero-visual">
-          <div class="logo-showcase">
-            <img src="./assets/logo-trimmed.png" alt="EverLove PetCo. — Care, Love, Trust logo featuring a man and his German Shepherd" />
-            <div class="logo-showcase-meta">
-              <strong>Call / WhatsApp</strong>
-              <a href="tel:+917091344565" style="color: var(--pine); font-weight: 600;">+91 70913 44565</a>
+            <div class="hero-actions">
+              <a href="https://wa.me/917091344565?text=Hi%20EverLove%20PetCo.%21%20I%27d%20like%20to%20book%20the%20%E2%82%B999%2020-minute%20trial%20walk." class="btn btn-amber btn-hero" id="hero-trial-cta" target="_blank" rel="noopener">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                Book ₹99 Trial Walk
+              </a>
+              <button type="button" class="btn btn-outline" id="hero-book-form-btn">Booking Form</button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Doorstep Services -->
-    <section class="section section-alt" id="services">
-      <div class="container">
-        <div class="services-banner">
-          <div>
+      <!-- 5. Services -->
+      <section class="section section-alt" id="services">
+        <div class="container">
+          <div class="section-head">
             <p class="section-kicker">Our Doorstep Services</p>
-            <h2 class="section-title">Everything your pet needs, brought home</h2>
-            <p class="section-sub" style="margin-top: 8px;">
-              EverLove PetCo. provides doorstep pet care &amp; home delivery across Patna. Choose a service below and book directly on WhatsApp.
-            </p>
+            <h2 class="section-title">Care that comes straight to your door</h2>
+            <p class="section-sub">Dog walking (trial, monthly &amp; VIP plans), grooming, obedience training, and home-style boarding across Patna.</p>
           </div>
-          <div class="services-photo">
-            <img src="./assets/grooming.jpg" alt="Happy German Shepherd wrapped in a warm towel after doorstep grooming" loading="lazy" />
+
+          <div class="chip-row" id="service-chips" role="tablist" aria-label="Filter services">
+            <button class="chip active" type="button" data-service-filter="All" role="tab" aria-selected="true">All Services</button>
+            <button class="chip" type="button" data-service-filter="Walking &amp; Bundles" role="tab" aria-selected="false">Walking &amp; VIP</button>
+            <button class="chip" type="button" data-service-filter="Grooming" role="tab" aria-selected="false">Grooming</button>
+            <button class="chip" type="button" data-service-filter="Training &amp; Boarding" role="tab" aria-selected="false">Training &amp; Boarding</button>
+          </div>
+
+          <div class="service-cards-grid" id="services-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 6. How It Works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head center-head">
+            <p class="section-kicker">Simple Process</p>
+            <h2 class="section-title">How it works</h2>
+          </div>
+
+          <div class="steps-flow">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3>Message us</h3>
+              <p>Tap WhatsApp or use the booking form to tell us your pet's name, breed, and preferred slot.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3>We visit</h3>
+              <p>Our team arrives right at your doorstep in Patna on time — calm, prepared, and gentle.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3>Your pet enjoys</h3>
+              <p>Happy walks, fresh grooming, patient training, or cozy cage-free care with zero stress.</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="chip-row" id="service-chips" role="tablist" aria-label="Filter services" style="margin-bottom: 20px;">
-          <button class="chip active" type="button" data-service-filter="All" role="tab" aria-selected="true">All Services</button>
-          <button class="chip" type="button" data-service-filter="Walking &amp; Bundles" role="tab" aria-selected="false">Walking &amp; Bundles</button>
-          <button class="chip" type="button" data-service-filter="Grooming" role="tab" aria-selected="false">Grooming</button>
-          <button class="chip" type="button" data-service-filter="Training &amp; Boarding" role="tab" aria-selected="false">Training &amp; Boarding</button>
-          <button class="chip" type="button" data-service-filter="Delivery" role="tab" aria-selected="false">Delivery</button>
+      <!-- 7. Our Work -->
+      <section class="section section-alt" id="our-work">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Our Work</p>
+            <h2 class="section-title">Real moments with Patna's pets</h2>
+          </div>
+
+          <div class="work-grid">
+            <figure class="work-card">
+              <div class="work-photo-frame photo-slot" data-placeholder-label="Puppy care photo" data-placeholder-file="assets/photo-puppy.jpg">
+                <img src="./assets/photo-puppy.jpg" alt="Puppy cared for by EverLove PetCo. in Patna" loading="lazy" />
+              </div>
+              <figcaption>Gentle puppy care &amp; routine visits</figcaption>
+            </figure>
+
+            <figure class="work-card">
+              <div class="work-photo-frame photo-slot" data-placeholder-label="Dog show photo" data-placeholder-file="assets/photo-dog-show.jpg">
+                <img src="./assets/photo-dog-show.jpg" alt="EverLove PetCo. dog show highlight" loading="lazy" />
+              </div>
+              <figcaption>Training &amp; dog show moments</figcaption>
+            </figure>
+          </div>
         </div>
+      </section>
 
-        <div class="service-cards-grid" id="services-grid" aria-live="polite"></div>
-      </div>
-    </section>
+      <!-- 8. Google Reviews -->
+      <section class="section" id="reviews">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Google Reviews</p>
+            <h2 class="section-title">Trusted by pet parents in Patna</h2>
+          </div>
 
-    <!-- Delivery Catalog -->
-    <section class="section" id="shop">
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"My dog, who is very noise-sensitive, stopped walking three years ago. Thanks to his patience, dedication, and understanding of her triggers, she's back to loving her walks again like she never stopped."</blockquote>
+              <p class="review-author">— Priyanka Kumari</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"Triloki is an excellent pet trainer. Very patient, professional, and great with animals."</blockquote>
+              <p class="review-author">— Sanskriti Singh</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"My own experience If I would say is marvellous. My Guttu is really blessed."</blockquote>
+              <p class="review-author">— Mili kumari</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Founder -->
+      <section class="section section-alt" id="founder">
+        <div class="container">
+          <div class="founder-card">
+            <div class="founder-photo-frame photo-slot" data-placeholder-label="Founder trophy photo" data-placeholder-file="assets/photo-founder.jpg">
+              <img src="./assets/photo-founder.jpg" alt="Triloki Raj, Founder of EverLove PetCo., with trophy" loading="lazy" />
+            </div>
+            <div class="founder-body">
+              <p class="section-kicker">Meet the Founder</p>
+              <h2 class="founder-name">Triloki Raj, Founder</h2>
+              <p class="founder-copy">
+                EverLove PetCo. brings patient, doorstep pet care directly to families across Patna — built on Care, Love, and Trust.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Food and Toys Teaser -->
+      <section class="section" id="food-toys">
+        <div class="container">
+          <div class="shop-teaser">
+            <div class="shop-teaser-media">
+              <img src="./assets/food.jpg" alt="Pet food, treats, toys and bowls delivered in Patna" loading="lazy" />
+            </div>
+            <div class="shop-teaser-body">
+              <p class="section-kicker">Food &amp; Toys</p>
+              <h2 class="section-title">Free delivery on ₹1,500+</h2>
+              <p class="section-sub">Quality dog food, treats, toys, bowls, and bath care delivered straight to your doorstep in Patna.</p>
+              <a href="#shop" class="btn btn-primary" id="open-shop-cta">
+                Open Food &amp; Toys Shop
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STANDALONE SHOP VIEW (#shop) -->
+    <section class="section shop-view" id="shop" aria-label="Food and Toys Shop">
       <div class="container">
+        <div class="shop-view-top">
+          <a href="#home" class="back-home-link" id="back-to-home-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Home
+          </a>
+        </div>
+
         <div class="section-head section-head-row">
           <div>
-            <p class="section-kicker">Home Delivery Catalog</p>
+            <p class="section-kicker">Food &amp; Toys Shop</p>
             <h2 class="section-title">Pet food &amp; accessories delivered</h2>
           </div>
-          <p class="section-sub">Free doorstep delivery on orders of <strong>₹1,500 and above</strong>. Order quickly via WhatsApp.</p>
+          <p class="section-sub"><strong>Free delivery on ₹1,500+</strong> across Patna.</p>
         </div>
 
         <div class="shop-controls">
@@ -215,7 +337,6 @@
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
             </select>
           </div>
         </div>
@@ -223,50 +344,9 @@
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
       </div>
     </section>
-
-    <!-- Promise -->
-    <section class="section section-alt" id="promise">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">Why Pet Parents Choose Us</p>
-          <h2 class="section-title">Built on care, love, and trust</h2>
-        </div>
-
-        <div class="values-grid">
-          <div class="value-block">
-            <p class="value-num">01</p>
-            <h3>Care</h3>
-            <p>Safe dog walking, gentle doorstep grooming, patient obedience training, and thoughtful home delivery handled carefully.</p>
-          </div>
-
-          <div class="value-block">
-            <p class="value-num">02</p>
-            <h3>Love</h3>
-            <p>Home-style pet boarding and one-on-one attention — zero cages, zero rushed visits, and genuine comfort for your pet.</p>
-          </div>
-
-          <div class="value-block">
-            <p class="value-num">03</p>
-            <h3>Trust</h3>
-            <p>Transparent pricing (+ 18% GST where applicable), direct WhatsApp updates with our team, and doorstep convenience in Patna.</p>
-          </div>
-        </div>
-
-        <div class="social-strip" aria-label="Follow EverLove PetCo. online">
-          <div>
-            <strong>Follow &amp; Watch EverLove PetCo.</strong>
-            <span>See daily dog walks, training clips &amp; updates in Patna.</span>
-          </div>
-          <div class="social-strip-actions">
-            <a class="btn btn-primary btn-sm" href="https://instagram.com/everlove_pet_co" target="_blank" rel="noopener">Instagram @everlove_pet_co</a>
-            <a class="btn btn-amber btn-sm" href="https://www.youtube.com/@EVERLOVEPETCO" target="_blank" rel="noopener">YouTube @EVERLOVEPETCO</a>
-            <a class="btn btn-outline btn-sm" id="social-facebook-btn" href="#" target="_blank" rel="noopener" hidden>Facebook Page</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
+  <!-- 11. Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -278,31 +358,34 @@
               <span class="brand-tagline">CARE &bull; LOVE &bull; TRUST</span>
             </div>
           </div>
-          <p class="footer-copy">100% doorstep pet care &amp; home delivery in Patna, Bihar. We do not operate a physical retail store — everything comes to you.</p>
-        </div>
-
-        <div>
-          <h4>Services</h4>
-          <ul class="footer-links">
-            <li><a href="#services">Dog Walking &amp; VIP Bundle</a></li>
-            <li><a href="#services">Doorstep Grooming &amp; Boarding</a></li>
-            <li><a href="#services">Obedience &amp; Behavior Training</a></li>
-            <li><a href="#shop">Food &amp; Accessories Delivery</a></li>
-          </ul>
+          <p class="footer-copy">Patna (doorstep only)</p>
         </div>
 
         <div>
           <h4>Connect</h4>
           <ul class="footer-links">
-            <li>Patna, Bihar (Doorstep Service Only)</li>
-            <li><a href="tel:+917091344565">Call: +91 70913 44565</a></li>
-            <li><a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener">WhatsApp Us</a></li>
-            <li>Instagram: <a href="https://instagram.com/everlove_pet_co" target="_blank" rel="noopener">@everlove_pet_co</a></li>
-            <li>YouTube: <a href="https://www.youtube.com/@EVERLOVEPETCO" target="_blank" rel="noopener">@EVERLOVEPETCO</a></li>
-            <li id="footer-facebook-item" hidden>Facebook: <a href="#" id="footer-facebook-link" target="_blank" rel="noopener">EverLove PetCo.</a></li>
+            <li><a href="tel:+917091344565">+91 70913 44565</a></li>
+            <li><a href="https://wa.me/917091344565?text=Hi%20EverLove%20PetCo.%21%20I%27d%20like%20to%20inquire%20about%20your%20doorstep%20pet%20services%20in%20Patna." id="footer-whatsapp-link" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li>Patna (doorstep only)</li>
             <li><button type="button" id="footer-bookings-link">My Bookings</button></li>
-            <li><button type="button" id="footer-install-link">Install App on Phone</button></li>
+            <li><button type="button" id="footer-install-link">Install App</button></li>
           </ul>
+        </div>
+
+        <div>
+          <h4>Follow</h4>
+          <div class="footer-social-icons">
+            <a class="social-icon-link" id="footer-instagram-link" href="https://instagram.com/everlove_pet_co" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+              </svg>
+            </a>
+            <a class="social-icon-link" id="footer-youtube-link" href="https://www.youtube.com/@EVERLOVEPETCO" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -325,7 +408,7 @@
     </a>
     <a href="#shop" class="bottom-nav-item" data-nav="shop">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-      <span>Delivery</span>
+      <span>Shop</span>
     </a>
     <button type="button" class="bottom-nav-item" id="mobile-bookings-btn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -345,7 +428,7 @@
   <!-- Cart Drawer (Doorstep Delivery Only) -->
   <aside class="drawer" id="cart-drawer" aria-label="Delivery cart" aria-hidden="true">
     <div class="drawer-head">
-      <h2>Doorstep Delivery Cart</h2>
+      <h2>Delivery Cart</h2>
       <button type="button" class="close-btn" data-close-all aria-label="Close cart">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
@@ -379,7 +462,7 @@
       <div class="summary-row total"><span>Total</span><span id="cart-total">₹0</span></div>
 
       <button type="button" class="btn btn-amber btn-full" id="checkout-whatsapp-btn">
-        Generate Bill &amp; Pay (Free UPI)
+        Pay by UPI
       </button>
     </div>
   </aside>
@@ -481,7 +564,7 @@
       </button>
     </div>
     <div class="modal-body">
-      <p style="margin-top: 0; color: var(--muted);">Add EverLove PetCo. to your home screen so it opens full-screen like a real mobile app — even offline.</p>
+      <p style="margin-top: 0; color: var(--muted);">Add EverLove PetCo. to your home screen so it opens full-screen like a mobile app — even offline.</p>
       <strong>On Android (Chrome):</strong>
       <ol class="install-steps">
         <li>Tap the <strong>&vellip;</strong> menu in the top-right corner.</li>
@@ -495,9 +578,6 @@
         <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
         <li>Tap <strong>Add</strong> in the top-right corner.</li>
       </ol>
-      <div class="note-box">
-        Once published on GitHub Pages (HTTPS), Android and desktop Chrome will also show the one-tap install prompt automatically.
-      </div>
     </div>
   </div>
 

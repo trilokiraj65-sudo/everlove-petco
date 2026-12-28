@@ -8,7 +8,7 @@ const SHOP_CONFIG = {
   brandName: "EverLove PetCo.",
   enterpriseName: "PREMIER PROSERVE SOLUTIONS",
   udyamNumber: "UDYAM-BR-26-0194424",
-  location: "Patna, Bihar",
+  location: "Bihar",
   website: "everlovepetco.in",
 
   // --- Phone & WhatsApp (no + or spaces for whatsappNumber) ---
@@ -1104,7 +1104,7 @@ function init() {
   document.getElementById("checkout-whatsapp-btn").addEventListener("click", () => {
     if (!state.cart.length) return;
     const customerName = document.getElementById("customer-name").value.trim() || "Customer";
-    const area = document.getElementById("delivery-area").value.trim() || "Patna";
+    const area = document.getElementById("delivery-area").value.trim() || "Bihar";
     const note = document.getElementById("order-note").value.trim();
     const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
     const delivery = subtotal >= SHOP_CONFIG.freeDeliveryThreshold ? 0 : SHOP_CONFIG.deliveryFee;

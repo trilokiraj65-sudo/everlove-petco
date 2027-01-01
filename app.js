@@ -21,7 +21,7 @@ const SHOP_CONFIG = {
   facebookUrl: "", // Optional: paste your Facebook Page URL later
 
   // --- Offers & Delivery ---
-  offerBarText: "20-minute trial walk for ₹99",
+  offerBarText: "20-minute trial walk for ₹199",
   // Shown in booking bill & WhatsApp message (let us know before removing)
   websiteOffer: "10% OFF on service charge (Website Booking)",
   freeDeliveryThreshold: 1500, // Free delivery on orders of ₹1,500+
@@ -31,7 +31,7 @@ const SHOP_CONFIG = {
 
   // --- Service Prices (shown on cards, dropdown & bills) ---
   prices: {
-    trialWalk: 99,
+    trialWalk: 199,
     dogWalking: 5499,
     vipBundle: 7499,
     doorstepGrooming: 1499,
@@ -59,7 +59,7 @@ const SERVICES = [
     description: "Try our calm, safe doorstep dog walking service (20 min walk time) before choosing a monthly plan.",
     bullets: ["20 min walk time", "First-time customer offer", "Doorstep pickup & drop"],
     actionType: "book",
-    ctaLabel: "Book ₹99 Walk",
+    ctaLabel: "Book ₹199 Walk",
   },
   {
     id: "dog-walking",
@@ -890,7 +890,7 @@ function renderBookingsList() {
     container.innerHTML = `
       <div class="empty-state">
         <p style="margin: 0 0 8px; font-weight: 700; color: var(--pine);">No bookings saved yet</p>
-        <p style="margin: 0 0 16px; font-size: 14px;">Book a ₹99 trial walk, monthly plan, doorstep grooming, training, or home-style boarding.</p>
+        <p style="margin: 0 0 16px; font-size: 14px;">Book a ₹199 trial walk, monthly plan, doorstep grooming, training, or home-style boarding.</p>
         <button type="button" class="btn btn-primary btn-sm" id="book-first-btn">Book a Service</button>
       </div>
     `;

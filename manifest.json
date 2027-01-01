@@ -38,7 +38,7 @@
     {
       "name": "Book a Walk",
       "short_name": "Book Walk",
-      "description": "Book a ₹99 trial walk or monthly dog walking plan.",
+      "description": "Book a ₹199 trial walk or monthly dog walking plan.",
       "url": "./?action=book-walk",
       "icons": [
         {
